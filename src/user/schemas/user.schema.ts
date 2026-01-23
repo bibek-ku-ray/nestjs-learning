@@ -15,7 +15,7 @@ export class User {
   @Prop({ required: true, unique: true })
   email: string;
 
-  @Prop({ required: true, min: 4 })
+  @Prop({ required: true, min: 4, select: false })
   password: string;
 
   @Prop({ default: UserTypes.STUDENT })

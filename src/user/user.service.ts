@@ -19,6 +19,7 @@ export class UserService {
         lname: registerUserDto.lname,
         email: registerUserDto.email,
         password: registerUserDto.password,
+        role: registerUserDto.role,
       });
     } catch (error: unknown) {
       console.log(error);
@@ -44,6 +45,18 @@ export class UserService {
       return user;
     } catch (error) {
       console.log(error);
+      throw error;
+    }
+  }
+
+  async findByUserId(id: string) {
+    try {
+      const user = await this.userModel
+        .findById({ _id: id })
+        .select('-password');
+      return user;
+    } catch (error) {
+      console.log(`ERR ${error}`);
       throw error;
     }
   }
